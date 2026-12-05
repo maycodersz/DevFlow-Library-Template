@@ -1,0 +1,11 @@
+const allowed=new Set(["color","text","range","number","select","toggle","segmented"]);
+export function validateComponents(v){
+ if(v.components===undefined){if(v.componentDemo!==undefined)throw Error("Component demo without components");return}
+ if(!Array.isArray(v.components)||v.components.length<2||!v.componentDemo||typeof v.componentDemo.file!=="string"||!v.componentDemo.file.endsWith(".html"))throw Error("Invalid component previews");
+ const ids=new Set();
+ for(const c of v.components){if(!c||typeof c.id!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.id)||ids.has(c.id)||typeof c.title!=="string"||!c.title.trim())throw Error("Invalid component identity");ids.add(c.id);
+ if(c.baseConfig!==undefined&&(!c.baseConfig||Array.isArray(c.baseConfig)||typeof c.baseConfig!=="object"||Object.values(c.baseConfig).some(x=>!["string","number","boolean"].includes(typeof x)||(typeof x==="number"&&!Number.isFinite(x)))))throw Error("Invalid component base config");
+ const keys=new Set();if(c.controls!==undefined&&!Array.isArray(c.controls))throw Error("Invalid component controls");
+ for(const f of c.controls||[]){if(!f||!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(f.key)||keys.has(f.key)||!allowed.has(f.kind)||typeof f.label!=="string"||!f.label.trim()||!["string","number","boolean"].includes(typeof f.default))throw Error("Invalid component control");keys.add(f.key);if(["range","number"].includes(f.kind)&&(!Number.isFinite(f.default)||!Number.isFinite(f.min)||!Number.isFinite(f.max)||f.min>=f.max||f.default<f.min||f.default>f.max||(f.step!==undefined&&(!Number.isFinite(f.step)||f.step<=0))))throw Error("Invalid component range");if(["select","segmented"].includes(f.kind)&&(!Array.isArray(f.options)||!f.options.includes(f.default)||f.options.some(x=>typeof x!=="string")))throw Error("Invalid component options");if(f.swatches!==undefined&&(f.kind!=="select"||!f.swatches||Object.keys(f.swatches).length!==f.options?.length||f.options.some(x=>!/^#[0-9a-f]{6}$/i.test(f.swatches[x]||""))))throw Error("Invalid component swatches");if(f.kind==="toggle"&&typeof f.default!=="boolean")throw Error("Invalid component toggle");if(f.kind==="color"&&(typeof f.default!=="string"||!/^#[0-9a-f]{6}$/i.test(f.default)))throw Error("Invalid component color")}
+ }
+}
