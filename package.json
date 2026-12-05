@@ -1,6 +1,6 @@
 {
   "name": "devflow-library",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,7 +13,8 @@
   "dependencies": {
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "geist": "1.7.0"
   },
   "devDependencies": {
     "@types/node": "^22",

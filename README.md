@@ -17,3 +17,6 @@ Use a separate protected Vercel preview project only after authorization. Config
 See [integration contract](docs/devflow-integration.md). The public template contains only original examples; never bind it as a user's permanent destination. The plugin must create or bind a separate private library, verify repository identity and access, and obtain approval before publishing any release. Use `npm run validate` before publication and verify the exact deployed commit and archive bytes. 
 
 For upstream template creation, use GitHub's **Use this template** once the repository owner enables Template repository in Settings. A private copy made from the starter may also be created manually without forking. The sample-only preview setting is intentionally unavailable for modified catalogs. Do not enable it in private instances.
+
+## Typography
+The application uses locally bundled Geist Sans and Geist Mono (SIL Open Font License 1.1, https://github.com/vercel/geist-font). The public starter retains its Apache-2.0 code license; font software is distributed under its own license through the geist npm dependency. Demo documents retain their own typography and immutable release hashes.
