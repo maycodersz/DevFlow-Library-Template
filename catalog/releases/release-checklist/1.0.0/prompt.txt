@@ -1,0 +1,1 @@
+Install the release-checklist v1.0.0 skill from the selected Skill ZIP. Use its SKILL.md to verify source, preview, archive SHA-256, licenses and private access before publishing. Report failures and do not publish unverified artifacts.

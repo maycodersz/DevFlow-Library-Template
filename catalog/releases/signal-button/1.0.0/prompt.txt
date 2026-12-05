@@ -1,0 +1,1 @@
+Integrate the DevFlow Signal Button v1.0.0. Use a native accessible button with aria-pressed, an announced status, configurable accent, radius and glow intensity. Preserve keyboard focus and the host design system. Use the bundled demo.html as the behavior reference. Avoid new dependencies.

@@ -1,0 +1,1 @@
+Integrate Studio Board v1.0.0 from the selected Workspace ZIP. Preserve the two-column inbox and review workflow, accessible native controls, and synthetic data until a real data source is explicitly connected. Adapt styling to the host project.
