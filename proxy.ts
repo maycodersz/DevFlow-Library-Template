@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from "next/server";import {timingSafeEqual,createHash} from "node:crypto";
+export function proxy(req:NextRequest){const user=process.env.DEVFLOW_USER,pass=process.env.DEVFLOW_PASSWORD;const hash=(s:string)=>createHash("sha256").update(s).digest();const expected=user&&pass&&pass.length>=20?"Basic "+Buffer.from(user+":"+pass).toString("base64"):"";if(!expected||!timingSafeEqual(hash(req.headers.get("authorization")||""),hash(expected)))return new NextResponse("Private library",{status:expected?401:503,headers:{"WWW-Authenticate":'Basic realm="DevFlow Library", charset="UTF-8"',"Cache-Control":"private, no-store"}});return NextResponse.next({headers:{"Cache-Control":"private, no-store"}})}
+export const config={matcher:["/:path*"]};

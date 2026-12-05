@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <section className="empty"><h1>Release not found</h1><Link href="/">Back to library</Link></section>}
