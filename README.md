@@ -1,5 +1,5 @@
 # DevFlow Library
-Original private release catalog template. React / Next.js App Router / TypeScript / Tailwind. Apache-2.0 starter; only add assets you are authorized to retain and redistribute. The initial samples are original and non-confidential.
+Public reusable starter for a user's independent private release catalog. React / Next.js App Router / TypeScript / Tailwind. Apache-2.0 starter; only add assets you are authorized to retain and redistribute. The initial samples are original and non-confidential.
 
 ## Setup
 1. Keep the upstream template public and enable GitHub template mode in its Settings. Use it to generate a separate private repository for your actual releases. Never commit private materials to the public upstream or fork. Public history cannot be made confidential retroactively.
@@ -12,3 +12,8 @@ After explicit review approval in the separate recreation repo, pin its exact so
 
 ## Hosting
 Use a separate protected Vercel preview project only after authorization. Configure secret environment variables, enable Vercel deployment protection and validate unauthenticated page, API, bundle and ZIP requests. Verify exact Git SHA. Keep production aliases separate. Do not use public static hosting. Shared Basic auth is a second gate, not a substitute for deployment protection. Sample demos contain only synthetic data. No 21st.dev assets or source copied.
+
+## DevFlow plugin integration
+See [integration contract](docs/devflow-integration.md). The public template contains only original examples; never bind it as a user's permanent destination. The plugin must create or bind a separate private library, verify repository identity and access, and obtain approval before publishing any release. Use `npm run validate` before publication and verify the exact deployed commit and archive bytes. 
+
+For upstream template creation, use GitHub's **Use this template** once the repository owner enables Template repository in Settings. A private copy made from the starter may also be created manually without forking. The sample-only preview setting is intentionally unavailable for modified catalogs. Do not enable it in private instances.

@@ -1,0 +1,25 @@
+name: Upstream staging access audit
+on:
+  push:
+    branches: [devflow/library-foundation]
+    paths:
+      - scripts/check-hosted-access.mjs
+      - .github/workflows/hosted-access-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anonymous:
+    if: github.repository == 'maycodersz/DevFlow-Library-Template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-hosted-access.mjs
+        env:
+          DEVFLOW_CHECK_URL: https://devflow-library-template-review-jp98bc6u1-maycoders-projects.vercel.app
