@@ -20,3 +20,7 @@ For upstream template creation, use GitHub's **Use this template** once the repo
 
 ## Typography
 The application uses locally bundled Geist Sans and Geist Mono (SIL Open Font License 1.1, https://github.com/vercel/geist-font). The public starter retains its Apache-2.0 code license; font software is distributed under its own license through the geist npm dependency. Demo documents retain their own typography and immutable release hashes.
+
+
+## v0.3.0
+Individual component previews with compact scoped controls, demonstrated by Studio board v1.1.0. Original workspace ZIP unchanged. See the integration contract for componentDemo/components and archive provenance.

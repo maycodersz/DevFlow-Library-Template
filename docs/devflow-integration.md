@@ -21,3 +21,9 @@ Bind a separate recreation repository for work in progress. Use separate Vercel 
 
 ## Completion gate
 The plugin must not treat a successful commit, build or visual review alone as acceptance. Report any unverified access, archive, deployment or license check explicitly. The current V2 starter uses original examples; users must supply their own licensed releases. The plugin integration itself is not installed or updated by this contract.
+
+## Component-level previews (v0.3.0)
+For skills and workspaces with multiple independent components, provide components (unique id/title, optional controls, baseConfig, presets) and a hashed componentDemo HTML asset. Select via URL fragment; mount only that component. Use compact scoped controls, hide controls for nonconfigurable components, preserve independent state, copy and reset. Keep full workspace downloadable, not the default preview. Parent messages: {type:"devflow-config",componentId,config}; validate sender, ID, values. Optional native range sync: {type:"devflow-component-value",componentId,value}; validate active opaque iframe and bounds. Legacy previews remain compatible; page-level effects may retain minimal context. See Studio board v1.1.0 public sample.
+
+## Archive provenance
+Approved standalone Skill ZIP releases omit sourceCommit and supply provenance with kind archive, archiveSha256, approvalRef, approvedVersion, validationEvidence and rightsEvidence. Match the exact Skill ZIP; independently verify rights and evidence. Never fabricate commits or licenses.

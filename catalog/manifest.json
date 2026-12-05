@@ -451,6 +451,121 @@
       "featured": false,
       "versions": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-05",
+          "sourceCommit": "c33bcf984522ed064056d08c9d2771c4f9d96575",
+          "license": "Apache-2.0",
+          "demo": {
+            "file": "demo.html",
+            "sha256": "b907321f09a6723334382d8388a785ba31a036d5639fd2ec65c7cc2f0643d207"
+          },
+          "prompt": {
+            "file": "prompt.txt",
+            "sha256": "36d8aed52baf992fcea71025c5a333153e69ac6ae36cb6373b17b04ac503a335"
+          },
+          "screenshots": [],
+          "archives": [
+            {
+              "kind": "workspace",
+              "file": "workspace.zip",
+              "sha256": "d920ac041333fba327a64baa715a2901263f879da3dbb4063aa7e9cf2ce9a270"
+            }
+          ],
+          "dependencies": [],
+          "notes": "Original public sample. Independent metric and action previews demonstrate scoped controls. Original workspace archive unchanged.",
+          "configurable": true,
+          "componentDemo": {
+            "file": "components.html",
+            "sha256": "1260550c02194db40aab93df3a665192ca73d006ac50fda38f45b2e63029e783"
+          },
+          "components": [
+            {
+              "id": "metric",
+              "title": "Project metric",
+              "controls": [
+                {
+                  "key": "accent",
+                  "label": "Accent",
+                  "kind": "select",
+                  "default": "green",
+                  "options": [
+                    "green",
+                    "blue",
+                    "rose",
+                    "slate"
+                  ],
+                  "swatches": {
+                    "green": "#347957",
+                    "blue": "#334dcc",
+                    "rose": "#a84965",
+                    "slate": "#343638"
+                  }
+                },
+                {
+                  "key": "label",
+                  "label": "Label",
+                  "kind": "text",
+                  "default": "Total projects"
+                },
+                {
+                  "key": "radius",
+                  "label": "Radius",
+                  "kind": "range",
+                  "default": 16,
+                  "min": 0,
+                  "max": 40
+                },
+                {
+                  "key": "value",
+                  "label": "Value",
+                  "kind": "range",
+                  "default": 24,
+                  "min": 0,
+                  "max": 100
+                }
+              ]
+            },
+            {
+              "id": "action",
+              "title": "Task action",
+              "controls": [
+                {
+                  "key": "accent",
+                  "label": "Accent",
+                  "kind": "select",
+                  "default": "green",
+                  "options": [
+                    "green",
+                    "blue",
+                    "rose",
+                    "slate"
+                  ],
+                  "swatches": {
+                    "green": "#347957",
+                    "blue": "#334dcc",
+                    "rose": "#a84965",
+                    "slate": "#343638"
+                  }
+                },
+                {
+                  "key": "label",
+                  "label": "Label",
+                  "kind": "text",
+                  "default": "Add task"
+                },
+                {
+                  "key": "radius",
+                  "label": "Radius",
+                  "kind": "range",
+                  "default": 16,
+                  "min": 0,
+                  "max": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-05",
           "sourceCommit": "59bb34a438a28b111169909f2b7ad53bdc082830",
